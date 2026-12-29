@@ -2,11 +2,21 @@ name: Check TaskMatch examples
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - mcp-demo.mjs
+      - review_agent.py
+      - test_review_agent.py
+      - langchain_review.py
+      - .github/workflows/check-examples.yml
   push:
     branches: [main]
     paths:
       - mcp-demo.mjs
       - review_agent.py
+      - test_review_agent.py
+      - langchain_review.py
       - .github/workflows/check-examples.yml
 
 permissions:
@@ -23,6 +33,10 @@ jobs:
 
       - name: Run the nine offline MCP checks
         run: node mcp-demo.mjs
+
+      - name: Run contributed translation tests when present
+        if: hashFiles('test_review_agent.py') != ''
+        run: python3 -m unittest -v test_review_agent
 
       - name: Check missing, repeated, extra and reordered fields offline
         run: |
@@ -44,6 +58,14 @@ jobs:
                   continue
               raise AssertionError(f"Unexpectedly accepted {text!r}")
           PY
+
+      - name: Exercise local LangChain calls without a model
+        run: |
+          python3 -m venv "$RUNNER_TEMP/langchain"
+          source "$RUNNER_TEMP/langchain/bin/activate"
+          python -m pip install --only-binary=:all: langchain-core==1.9.8
+          python -m unittest -v langchain_review
+          python langchain_review.py
 
       - name: Check the published Python SDK and CLI
         run: |
@@ -71,6 +93,7 @@ jobs:
           JS
 
       - name: Discover and call only the public simulated review
+        if: github.event_name != 'pull_request'
         run: |
           node mcp-demo.mjs --demo > "$RUNNER_TEMP/demo.json"
           python3 - "$RUNNER_TEMP/demo.json" <<'PY'
