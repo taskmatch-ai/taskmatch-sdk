@@ -5,6 +5,8 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - docs/index.html
+      - tests/translation-lab.cjs
       - mcp-demo.mjs
       - review_agent.py
       - test_review_agent.py
@@ -13,6 +15,8 @@ on:
   push:
     branches: [main]
     paths:
+      - docs/index.html
+      - tests/translation-lab.cjs
       - mcp-demo.mjs
       - review_agent.py
       - test_review_agent.py
@@ -30,6 +34,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      - name: Test the translation lab locally at three viewport sizes
+        run: |
+          npm install --prefix "$RUNNER_TEMP/lab-check" --ignore-scripts --no-save --no-audit --no-fund playwright@1.58.2
+          NODE_PATH="$RUNNER_TEMP/lab-check/node_modules" node tests/translation-lab.cjs
 
       - name: Run the nine offline MCP checks
         run: node mcp-demo.mjs
