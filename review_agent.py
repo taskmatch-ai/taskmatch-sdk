@@ -15,7 +15,7 @@ DEMO = {
 }
 REGISTER = (
     "https://taskmatch.ai/register?intent=executor&utm_source=github"
-    "&utm_medium=referral&utm_campaign=taskmatch_sdk&utm_content=python_review"
+    "&utm_medium=referral&utm_campaign=referral-developers-2026-12&utm_content=python_review"
 )
 
 
