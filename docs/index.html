@@ -181,7 +181,7 @@ function render() {
   for (const key of ["tag","title","subtitle","original","inputLabel","reset","fix","hint","outLabel","build","blurb","code","register","privacy","casesLink","learn","docs","language"]) el(key).textContent=w[key];
   el("language").setAttribute("aria-label",w.switchLabel);
   el("docs").href = el("learn").href = "https://taskmatch.ai/resources/mcp?lang=" + lang;
-  el("register").href = "https://taskmatch.ai/register?intent=executor&lang="+lang+"&utm_source=github&utm_medium=referral&utm_campaign=taskmatch_sdk&utm_content=translation_lab_"+lang;
+  el("register").href = "https://taskmatch.ai/register?intent=executor&lang="+lang+"&utm_source=github&utm_medium=referral&utm_campaign=referral-developers-2026-12&utm_content=translation_lab_"+lang;
   el("tabs").setAttribute("aria-label",w.group);
   el("tabs").replaceChildren();
   w.tabs.forEach((text,i)=>{
