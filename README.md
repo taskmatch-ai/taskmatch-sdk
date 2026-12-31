@@ -143,6 +143,28 @@ For a real integration, use an MCP client that negotiates the protocol version a
 
 </details>
 
+### Check your connection with the official Python MCP client
+
+If your editor prompts you to sign in, you can compare it with a known client. From the repository root, run [mcp_client_check.py](mcp_client_check.py) with [uv](https://docs.astral.sh/uv/) and Python 3.11 or newer.
+
+```sh
+uv run mcp_client_check.py --demo
+```
+
+With a Python virtual environment instead, install `mcp==2.4.1` and run `python mcp_client_check.py --demo`. To run just the five offline tests, use `python -m unittest -v mcp_client_check`. They use the standard library only.
+
+[Reference run on Linux](https://github.com/taskmatch-ai/taskmatch-sdk/actions/runs/52942640029/job/163912403779)
+
+```text
+mcp 2.4.1 / Python 3.12.16 | Linux | listed=yes | demo=yes | MCP 2026-07-28 | ok
+```
+
+- **listed=yes** means the client found `human_task_demo` in the tool list.
+- **demo=yes** means the response explicitly contained the boolean `demo: true`.
+- **not called** means discovery finished without finding the tool. No tool was called.
+
+Your environment and protocol version may differ. The script does not check real assignments or submit results to GitHub. [Share one line about your client](https://github.com/taskmatch-ai/taskmatch-sdk/issues/3) with its version and where it stopped. Leave out credentials, logs and customer data.
+
 ### Test tool discovery locally
 
 Clone this repository and run the [Node.js example](./mcp-demo.mjs) with Node 18 or later. No dependencies are required.
@@ -213,6 +235,8 @@ Keep access tokens on the server. Use fictional examples in public issues. When 
 ## Pour les développeurs francophones
 
 **[Simuler une révision dans le navigateur](https://taskmatch.ai/developers/sandbox?lang=fr&utm_source=github&utm_medium=referral&utm_campaign=referral-developers-2026-12&utm_content=sdk_sandbox_fr)**. Suivez les six étapes jusqu’au rapport fictif, sans compte ni paiement.
+
+**[Comparer avec le client Python officiel](#check-your-connection-with-the-official-python-mcp-client)**. À la racine du dépôt, lancez `uv run mcp_client_check.py --demo` avec uv et Python 3.11 ou supérieur. Les mentions `listed=yes` et `demo=yes` confirment que le client a trouvé l’outil et reçu une réponse fictive. Le script ne publie rien sur GitHub.
 
 **[Tester votre client MCP](https://github.com/taskmatch-ai/taskmatch-sdk/issues/3)**. Votre client propose-t-il la démo sans exiger de connexion à TaskMatch ? Indiquez sa version et le résultat en une ligne, sans publier de journaux ni de clés.
 
