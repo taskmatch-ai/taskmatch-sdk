@@ -8,6 +8,7 @@ on:
       - docs/index.html
       - tests/translation-lab.cjs
       - mcp-demo.mjs
+      - mcp_client_check.py
       - review_agent.py
       - test_review_agent.py
       - langchain_review.py
@@ -19,6 +20,7 @@ on:
       - docs/index.html
       - tests/translation-lab.cjs
       - mcp-demo.mjs
+      - mcp_client_check.py
       - review_agent.py
       - test_review_agent.py
       - langchain_review.py
@@ -29,6 +31,26 @@ permissions:
   contents: read
 
 jobs:
+  mcp-client:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Test discovery and simulated results offline
+        run: python -m unittest -v mcp_client_check
+      - name: Verify the public demo with the official Python SDK
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          python -m venv "$RUNNER_TEMP/mcp-client"
+          source "$RUNNER_TEMP/mcp-client/bin/activate"
+          python -m pip install --quiet --disable-pip-version-check mcp==2.4.1
+          python mcp_client_check.py --demo
+
   crewai:
     runs-on: ubuntu-latest
     timeout-minutes: 6
