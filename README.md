@@ -69,7 +69,7 @@ On Windows use `py review_agent.py`. The script runs offline on Python 3.9+ with
 | --- | --- | --- |
 | Hi `{name}`, your order `{order_id}` is ready. | Bonjour `{name}`, votre commande est prête. | `"needs_review": true`, `"missing": ["order_id"]` |
 
-Add `{order_id}` after `commande` in [review_agent.py](review_agent.py) and run it again. The flag changes to `false`. This checks the names and counts of placeholders. It cannot judge translation quality.
+Add `{order_id}` after `commande` in [review_agent.py](review_agent.py) and run it again. The flag changes to `false`. This checks the names and counts of placeholders and preserves standalone TM- order IDs. It cannot judge translation quality.
 
 What happens when `TM-1042` becomes `TM-1402`? [Follow the proposed order ID check](https://github.com/taskmatch-ai/taskmatch-sdk/pull/2) and try the [five offline cases](https://github.com/taskmatch-ai/taskmatch-sdk/issues/1).
 

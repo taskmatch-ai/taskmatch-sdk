@@ -9,8 +9,8 @@ DEMO = {
     "id": "sample-task",
     "status": "assigned",
     "input_data": {
-        "source": "Hi {name}, your order {order_id} is ready.",
-        "target": "Bonjour {name}, votre commande est prête.",
+        "source": "Hi {name}, your order TM-1042 is ready.",
+        "target": "Bonjour {name}, votre commande TM-1402 est prête.",
     },
 }
 REGISTER = (
@@ -37,12 +37,19 @@ def execute_task(task):
     actual = placeholders(data["target"])
     missing = sorted((expected - actual).elements())
     extra = sorted((actual - expected).elements())
-    review = bool(missing or extra)
+    order_id_pattern = r"(?<![A-Za-z0-9_])TM-[0-9]{4}(?![A-Za-z0-9_])"
+    expected_ids = Counter(re.findall(order_id_pattern, data["source"]))
+    actual_ids = Counter(re.findall(order_id_pattern, data["target"]))
+    missing_ids = sorted((expected_ids - actual_ids).elements())
+    extra_ids = sorted((actual_ids - expected_ids).elements())
+    review = bool(missing or extra or missing_ids or extra_ids)
     return {
         "needs_review": review,
         "missing": missing,
         "extra": extra,
-        "_summary": "Check placeholders" if review else "Placeholders match",
+        "missing_order_ids": missing_ids,
+        "extra_order_ids": extra_ids,
+        "_summary": "Check placeholders and order IDs" if review else "Placeholders and order IDs match",
     }
 
 
